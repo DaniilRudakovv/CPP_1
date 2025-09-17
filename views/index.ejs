@@ -1,0 +1,26 @@
+<form method="get" action="/">
+    <label>Фильтр по статусу:</label>
+    <select name="status" onchange="this.form.submit()">
+      <option value="">Все</option>
+      <option value="new" <%= status==="new" ? "selected" : "" %>>Новые</option>
+      <option value="in-progress" <%= status==="in-progress" ? "selected" : "" %>>В работе</option>
+      <option value="done" <%= status==="done" ? "selected" : "" %>>Завершенные</option>
+    </select>
+  </form>
+  
+  <ul>
+    <% tasks.forEach(task => { %>
+      <li class="task-card">
+        <span class="task-title"><%= task.title %></span>
+        <span class="task-status status-<%= task.status %>"><%= task.status.replace('-', ' ') %></span>
+        <% if(task.dueDate){ %>
+          <span class="task-due">до <%= task.dueDate %></span>
+        <% } %>
+        <div class="task-description"><%= task.description %></div>
+        <% if (task.file) { %>
+          <a href="/file/<%= task.id %>">📎 Скачать файл</a>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+  

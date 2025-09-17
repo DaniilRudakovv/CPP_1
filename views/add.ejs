@@ -1,0 +1,23 @@
+<form class="add-task" action="/add" method="post" enctype="multipart/form-data">
+    <label>Название:</label>
+    <input type="text" name="title" required>
+  
+    <label>Описание:</label>
+    <textarea name="description"></textarea>
+  
+    <label>Статус:</label>
+    <select name="status">
+      <option value="new">Новая</option>
+      <option value="in-progress">В работе</option>
+      <option value="done">Завершена</option>
+    </select>
+  
+    <label>Дата завершения:</label>
+    <input type="date" name="dueDate">
+  
+    <label>Файл:</label>
+    <input type="file" name="file">
+  
+    <button type="submit">Добавить</button>
+  </form>
+  
